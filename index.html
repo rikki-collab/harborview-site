@@ -1424,7 +1424,7 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
 @media (max-width:700px){
   html body>#tkr{top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;
     border-radius:0!important;box-shadow:none!important;padding:calc(env(safe-area-inset-top,0px) + 142px) 26px calc(env(safe-area-inset-bottom,0px) + 34px)!important;
-    background:linear-gradient(170deg,#0F2E50 0%,#081C31 46%,#061829 100%)!important;color:#fff!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(170deg,rgba(15,46,80,.84) 0%,rgba(8,28,49,.86) 46%,rgba(6,24,41,.9) 100%)!important;-webkit-backdrop-filter:blur(9px)!important;backdrop-filter:blur(9px)!important;color:#fff!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;
     transform:translateY(14px)!important;transform-origin:center!important}
   html body.rates-open>#tkr{transform:none!important}
   html body.rates-open{overflow:hidden!important}
@@ -1443,6 +1443,9 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
   html body>#tkr .tkr-note #tkrDate{color:#fff!important;font-size:12px!important;letter-spacing:.14em;margin-bottom:4px}
   html body>#tkr .tkr-src{font-size:12px!important;color:#C9D0D6!important}
   html body>#tkr .tkr-close{display:grid!important}
+  /* once the header has shrunk on scroll, the page starts right under it */
+  html body header.on~#tkr{top:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 112px)!important}
+  html body header.on~#tkr .tkr-close{top:calc(env(safe-area-inset-top,0px) + 62px)!important}
 }
 .tkr-close{display:none;position:absolute;top:calc(env(safe-area-inset-top,0px) + 92px);right:14px;width:44px;height:44px;place-items:center;background:none;border:0;padding:0;color:#fff;cursor:pointer}
 .tkr-close svg{width:20px;height:20px}
