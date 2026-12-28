@@ -1418,6 +1418,10 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
   html body:not(#_):not(#__) #process .czone .inner .t2.t2-sub *{letter-spacing:.01em!important;word-spacing:0!important}
   html body:not(#_):not(#__) #process .czone .inner .body-l{margin-top:5vw!important;font-size:3.9vw!important;line-height:1.5!important}
 }
+/* PHONE Connect (Rikki 2026-12-28): empty dropdowns read as a quiet "Select" until a choice is made */
+@media (max-width:700px){#contact .field select:has(option[value=""]:checked){color:rgba(201,208,214,.6)!important}}
+/* PHONE Live rates (Rikki 2026-12-28): card sits centred with equal margins, not pushed to the right */
+@media (max-width:700px){html body>#tkr{left:14px!important;right:14px!important;width:auto!important;max-width:440px!important;margin-inline:auto!important}}
 /* PHONE About (Rikki 2026-12-28): TOP 10 · 2013 · $15B+ on one line like desktop, bigger and bold; FACG line underneath */
 @media (max-width:700px){
   html body #about .aba-stats{grid-template-columns:auto auto auto!important;justify-content:space-between!important;gap:10px 8px!important}
@@ -2254,6 +2258,15 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
   form.addEventListener("input", function(e){
     if(e.target.getAttribute("aria-invalid") === "true") setErr(e.target.id, "");
   });
+  /* phone: Asset class and What you need start empty so the visitor picks (Rikki 2026-12-28) */
+  if(window.matchMedia("(max-width:700px)").matches){
+    ["ac","ln"].forEach(function(id){
+      var s = document.getElementById(id); if(!s) return;
+      var o = document.createElement("option");
+      o.value = ""; o.textContent = "Select"; o.disabled = true; o.hidden = true; o.selected = true; o.defaultSelected = true;
+      s.insertBefore(o, s.firstChild);
+    });
+  }
 
   /* ————— service cards: light glint follows the cursor ————— */
   document.querySelectorAll(".svc-x").forEach(function(card){
@@ -2288,7 +2301,10 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
         series.sofr30=a.map(function(x){return {d:x.effectiveDate,v:x.average30day};}).filter(function(x){return x.v!=null;});
         series.sofr90=a.map(function(x){return {d:x.effectiveDate,v:x.average90day};}).filter(function(x){return x.v!=null;});
       }),
-      Promise.all([0,1,2].map(function(off){
+      /* Treasury yields: browsers cannot read home.treasury.gov directly, so the deploy workflow saves them to data/treasury.json (Rikki 2026-12-28) */
+      fetch("data/treasury.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+        ["y5","y7","y10","y30"].forEach(function(k){ if(!j[k]||!j[k].length) throw 0; series[k]=j[k]; });
+      }).catch(function(){ return Promise.all([0,1,2].map(function(off){
         return fetch("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month="+ym(off))
           .then(function(r){ return r.ok?r.text():""; }).catch(function(){ return ""; });
       })).then(function(parts){
@@ -2303,7 +2319,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
             });
           });
         });
-      })
+      }); })
     ];
 
     Promise.allSettled(jobs).then(function(){
