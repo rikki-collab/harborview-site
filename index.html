@@ -1073,7 +1073,8 @@ body.m-pages #directory .pc-links{display:none!important}
 @media (max-width:700px){
   body.m-pages #directory .pc{cursor:pointer}
   body.m-pages #directory .pc .ini{display:grid}
-  body.m-pages #directory .pc .ini img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+  body.m-pages #directory .pc .ini{position:relative;overflow:hidden}
+  body.m-pages #directory .pc .ini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;border-radius:6px}
   .tscrim{display:block;position:fixed;inset:0;z-index:120;background:rgba(4,12,22,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
   .tsheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:121;max-height:88svh;overflow:auto;background:#0B2240;color:#fff;border-radius:16px 16px 0 0;
     transform:translateY(100%);transition:transform .38s cubic-bezier(.22,.85,.3,1);box-shadow:0 -12px 40px rgba(0,0,0,.4);padding:0 22px max(24px,env(safe-area-inset-bottom))}
@@ -1196,7 +1197,7 @@ body.m-pages footer .foot-mark,body.m-pages footer .foot-mark img{opacity:1!impo
   #directory .pc-f,#directory .pc-b{position:absolute;inset:0;border-radius:8px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
   #directory .pc-f .ini{display:grid!important;place-items:center;position:absolute;inset:0;margin:0;
     background:linear-gradient(160deg,#1C4F86,#081C31 78%);font-family:"Instrument Serif",Georgia,serif;font-size:72px;letter-spacing:.02em;color:rgba(255,255,255,.9);padding-bottom:52px}
-  #directory .pc-f .ini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #directory .pc-f .ini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
   #directory .pc-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 14px;background:linear-gradient(rgba(8,28,49,0),rgba(8,28,49,.88) 55%);color:#fff}
   #directory .pc-cap b{display:block;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
   #directory .pc-cap i{display:block;font-style:normal;font-family:"Instrument Serif",Georgia,serif;font-size:15px;color:#9EDBFF;margin-top:4px}
@@ -1868,12 +1869,12 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
       <div class="dir-group">
         <h3 class="dir-gh">Executive Team</h3>
         <div class="pc-grid">
-        <article class="pc gs-fade">
-          <h4 class="pc-name">Jonathan (Yoni) Kutner</h4>
+        <article class="pc gs-fade" data-photo="img/team/jonathan-kutner.webp">
+          <h4 class="pc-name">Jonathan Kutner</h4>
           <p class="pc-role">Co-Chief Executive Officer</p>
           <ul class="pc-links"><li><a href="mailto:jkutner@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>jkutner@harborviewcp.com</span></a></li><li><a href="tel:+15164539403"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.9403</span></a></li><li><a href="https://www.linkedin.com/in/jonathan-kutner-236a5962" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
-        <article class="pc gs-fade">
+        <article class="pc gs-fade" data-photo="img/team/ephraim-kutner.webp">
           <h4 class="pc-name">Ephraim Kutner</h4>
           <p class="pc-role">Co-Chief Executive Officer</p>
           <ul class="pc-links"><li><a href="mailto:ekutner@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>ekutner@harborviewcp.com</span></a></li><li><a href="tel:+15164539402"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.9402</span></a></li><li><a href="https://www.linkedin.com/in/ephraim-kutner-77410894" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
@@ -1883,7 +1884,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
           <p class="pc-role">Chief Financial Officer</p>
           <ul class="pc-links"><li><a href="mailto:mgoldstein@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>mgoldstein@harborviewcp.com</span></a></li><li><a href="tel:+15164539400"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.9400</span></a></li></ul>
         </article>
-        <article class="pc gs-fade">
+        <article class="pc gs-fade" data-photo="img/team/eli-kutner.webp">
           <h4 class="pc-name">Eli Kutner</h4>
           <p class="pc-role">Partner &amp; Managing Director</p>
           <ul class="pc-links"><li><a href="mailto:elikutner@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>elikutner@harborviewcp.com</span></a></li><li><a href="tel:+15164539406"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.9406</span></a></li><li><a href="https://www.linkedin.com/in/eli-kutner-b07b2277" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
@@ -1893,7 +1894,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
           <p class="pc-role">Vice President of Sales</p>
           <ul class="pc-links"><li><a href="mailto:jleitman@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>jleitman@harborviewcp.com</span></a></li><li><a href="tel:+15164530615"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.0615</span></a></li><li><a href="https://www.linkedin.com/in/joseph-leitman-b74228337" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
-        <article class="pc gs-fade">
+        <article class="pc gs-fade" data-photo="img/team/aaron-kutner.webp">
           <h4 class="pc-name">Aaron Kutner</h4>
           <p class="pc-role">Director of Operations</p>
           <ul class="pc-links"><li><a href="https://www.linkedin.com/in/aaron-kutner-6178a374" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
@@ -1933,7 +1934,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
           <h4 class="pc-name">Mordy Kadosh</h4>
           <ul class="pc-links"><li><a href="https://www.linkedin.com/in/mordy-kadosh-4b20582a5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
-        <article class="pc gs-fade">
+        <article class="pc gs-fade" data-photo="img/team/joseph-cavalier.webp">
           <h4 class="pc-name">Joseph Cavalier</h4>
           <ul class="pc-links"><li><a href="https://www.linkedin.com/in/joey-cavalier-3272849" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
@@ -1950,11 +1951,13 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
       <div class="dir-group">
         <h3 class="dir-gh">Underwriting &amp; Capital Markets</h3>
         <div class="pc-grid">
+        <!-- Gershon Yarmush: hidden for now (Dec 2026). Remove this comment wrapper to bring the card back.
         <article class="pc gs-fade">
           <h4 class="pc-name">Gershon Yarmush</h4>
           <p class="pc-role">Chief Credit Officer</p>
           <ul class="pc-links"><li><a href="https://www.linkedin.com/in/gershonyarmush" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
+        -->
         <article class="pc gs-fade">
           <h4 class="pc-name">Raynaldo Florez</h4>
           <p class="pc-role">Chief Underwriter</p>
