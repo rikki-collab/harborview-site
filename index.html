@@ -1407,6 +1407,17 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
   html body #process .tenet-swipe.tenet-swipe{display:flex!important;width:100%!important;max-width:100%!important;box-sizing:border-box;justify-content:space-between;margin-top:10px;font-size:9.5px;opacity:.7;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-variation-settings:"wdth" 118}
 }
 #about .aba-stats .m-br{display:none}
+#about .aba-note .m-ast{display:none;font-style:normal}
+@media (max-width:700px){#about .aba-note .m-ast{display:inline}}
+/* PHONE Our Process (Rikki 2026-12-28): no photos by the headline; headline bigger with even letter spacing; subline sits right under it */
+@media (max-width:700px){
+  html body:not(#_):not(#__) #process .czone .float{display:none!important}
+  html body:not(#_):not(#__) #process .czone .inner::before{display:none!important}
+  html body:not(#_):not(#__) #process .czone div.inner.inner{padding:14vw 0 9vw!important}
+  html body:not(#_):not(#__) #process .czone .inner .t2.t2-sub{font-size:7.3vw!important;line-height:1.2!important;letter-spacing:.01em!important;word-spacing:.02em!important}
+  html body:not(#_):not(#__) #process .czone .inner .t2.t2-sub *{letter-spacing:.01em!important;word-spacing:0!important}
+  html body:not(#_):not(#__) #process .czone .inner .body-l{margin-top:5vw!important;font-size:3.9vw!important;line-height:1.5!important}
+}
 /* PHONE About (Rikki 2026-12-28): TOP 10 · 2013 · $15B+ on one line like desktop, bigger and bold; FACG line underneath */
 @media (max-width:700px){
   html body #about .aba-stats{grid-template-columns:auto auto auto!important;justify-content:space-between!important;gap:10px 8px!important}
@@ -1564,7 +1575,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
         <div><b>2013</b><span>Top 10 <br class="m-br"><i class="nb">*HUD lender* since</i></span></div>
         <div><b class="countup" data-to="15" data-prefix="$" data-suffix="B+">$0B+</b><span>Closed</span></div>
       </div>
-      <p class="aba-note">Harborview and its affiliate FACG</p>
+      <p class="aba-note"><span><i class="m-ast">*</i>Harborview and its affiliate FACG<i class="m-ast">*</i></span></p>
     </div>
     <svg class="aba-note-wave" aria-hidden="true" height="90"><path id="abaNoteCurve" fill="none" d=""/><text><textPath href="#abaNoteCurve" startOffset="50%" text-anchor="middle">Harborview and its affiliate FACG</textPath></text></svg>
     <figure class="aba-fig"><img src="img/about-wave-1600.webp" srcset="img/about-wave-900.webp 900w, img/about-wave-1600.webp 1600w, img/about-wave-2560.webp 2560w" sizes="(max-width:700px) 230vw, 100vw" alt="Curving blue glass façade against the sky" loading="lazy" decoding="async"></figure>
