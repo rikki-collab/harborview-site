@@ -1541,6 +1541,11 @@ html body:not(#_):not(#__) #transactions .ledger-head .t2.t2-sub,html body:not(#
   html body footer .fbase .fb-arr{display:block!important;white-space:nowrap}
   html body footer .fbase,html body footer .fbase span,html body footer .fbase a{font-size:clamp(12px,3.4vw,13.5px)!important;line-height:1.5!important}
 }
+/* PHONE Connect (Rikki 2026-12-29): Send it over sits centred, in line with the footer logo under it */
+@media (max-width:700px){
+  html body:not(#_) #contact form .pill[type=submit]{margin-inline:auto!important}
+  html body:not(#_) #contact form div:has(>.pill[type=submit]){flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+}
 /* About blue (Rikki 2026-12-29): on the light water the brand blue #337ACC reads pale, so the stats and the word PARTNER use a slightly deeper blue to look like the blue on the navy pages */
 html body:not(#_):not(#__) #about .aba-stats b,html body:not(#_):not(#__) #about h2.t2.t2-sub i{color:#2567BC!important}
 /* About paragraph on desktop: regular weight, not semi-bold, and a step bigger (Rikki 2026-12-29) */
