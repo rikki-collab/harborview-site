@@ -1391,8 +1391,12 @@ html body #sources .cap,html body #sources .cap span{font-family:var(--sans)!imp
 html body #what .ac-head,html body #what .ac-head *{font-size:clamp(30px,3.2vw,46px)!important;line-height:1.05!important;letter-spacing:.1em!important}
 /* Closed deals (Rikki 2026-11-23): "Closed deals" label removed; "Closed, not pitched." much bigger — desktop + phone */
 html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)!important;line-height:1.02!important;white-space:normal!important}
-/* Closed deals (phone): "Closed," on line one, "not pitched." on line two */
-@media (max-width:700px){html body #transactions .ledger-head .np{display:block;white-space:nowrap}}
+/* Closed deals (client feedback 2026-12-29): sentence case, "Closed, not pitched." (not all caps), on desktop and phone; on phone it sits on one line */
+html body:not(#_):not(#__) #transactions .ledger-head .t2.t2-sub,html body:not(#_):not(#__) #transactions .ledger-head .t2.t2-sub *{text-transform:none!important}
+@media (max-width:700px){
+  html body #transactions .ledger-head .np{display:inline;white-space:nowrap}
+  html body:not(#_) #transactions .ledger-head .t2.t2-sub{font-size:11.6vw!important;white-space:nowrap!important}
+}
 /* ═════ PHONE: Our process — same composition as desktop, scaled to the phone: two-line heading over three photos; boxes swipe like Debt / Equity / Advisory (Rikki 2026-11-23) ═════ */
 @media (max-width:700px){
   html body #process .czone{display:block!important;position:relative!important;padding:0 var(--gut)!important}
@@ -1423,7 +1427,7 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
   html body:not(#_):not(#__) #process .czone .float{display:none!important}
   html body:not(#_):not(#__) #process .czone .inner::before{display:none!important}
   html body:not(#_):not(#__) #process .czone div.inner.inner{padding:14vw 0 9vw!important}
-  html body:not(#_):not(#__) #process .czone .inner .t2.t2-sub{font-size:7.3vw!important;line-height:1.2!important;letter-spacing:.01em!important;word-spacing:.02em!important}
+  html body:not(#_):not(#__) #process .czone .inner .t2.t2-sub{font-size:10.4vw!important;line-height:1.2!important;letter-spacing:.01em!important;word-spacing:.02em!important}
   html body:not(#_):not(#__) #process .czone .inner .t2.t2-sub *{letter-spacing:.01em!important;word-spacing:0!important}
   html body:not(#_):not(#__) #process .czone .inner .body-l{margin-top:5vw!important;font-size:3.9vw!important;line-height:1.5!important}
 }
@@ -2710,7 +2714,7 @@ setTimeout(function(){ta.focus()},700);});});})();
     sh.querySelector('.ts-ph').innerHTML=pc.querySelector('.ini').innerHTML;
     var g=pc.closest('.dir-group'); sh.querySelector('.ts-gr').textContent=g?g.querySelector('.dir-gh').textContent:'';
     sh.querySelector('h3').textContent=pc.querySelector('.pc-name').textContent;
-    sh.querySelector('.ts-role').textContent=pc.querySelector('.pc-role').textContent;
+    var rl=pc.querySelector('.pc-role'), tr=sh.querySelector('.ts-role'); tr.textContent=rl?rl.textContent:''; tr.style.display=rl&&rl.textContent.trim()?'':'none'; /* originators have no title line: without this guard their panel never opened */
     sh.querySelector('ul').innerHTML=pc.querySelector('.pc-links').innerHTML;
     sh.scrollTop=0; last=pc; document.body.classList.add('team-open'); sh.querySelector('.ds-x').focus({preventScroll:true});
   }
