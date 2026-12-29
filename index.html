@@ -1213,6 +1213,7 @@ body.m-pages footer .foot-mark,body.m-pages footer .foot-mark img{opacity:1!impo
   #directory .pc-b .pc-name{margin-top:0;color:#fff!important}
   #directory .pc-b .pc-role{color:#9EDBFF!important}
   #directory .pc-b .pc-links a{font-size:13px;color:rgba(255,255,255,.86)!important}
+  #directory .pc-b .pc-links a.pc-long{font-size:11.4px;letter-spacing:-.005em}
   #directory .pc-b .pc-links a:hover{color:#9EDBFF!important}
   #directory .pc-b .pc-links svg{opacity:.85;color:#9EDBFF}
   #directory .pc-b .pc-links span{white-space:nowrap}
@@ -1371,6 +1372,8 @@ html body #what .aidx .arow p{font-family:var(--sans)!important;font-size:13px!i
 .wwd-big .hv-wave{display:inline-block;width:.8em;height:.16em;margin:0 0 0 .14em;vertical-align:.22em;overflow:visible}
 /* What We Do: Debt ~ Equity ~ Advisory on one line on every screen; "We do it all" removed (Rikki 2026-11-23) */
 html body .wwd-big .wwd-blue{white-space:nowrap!important;font-size:min(6.1vw,88px)!important;display:inline-block}
+/* PHONE (client feedback 2026-12-29): Debt ~ Equity ~ Advisory as big as one line allows */
+@media (max-width:700px){html body:not(#_) .wwd-big .wwd-blue{font-size:7.9vw!important}}
 /* What We Do boxes (Rikki 2026-11-23): TITLE sans ALL CAPS (biggest) · SUBTITLE sans ALL CAPS smaller · PARAGRAPH sans sentence case, same size as subtitle — desktop + phone */
 html body .svc-grid .svc .no{font-family:var(--sans)!important;font-weight:600!important;text-transform:uppercase!important;font-style:normal!important;letter-spacing:.12em!important;font-variation-settings:"wdth" 118!important;font-size:clamp(22px,2vw,28px)!important;line-height:1.1!important}
 html body .svc-grid .svc .t3{font-size:13px!important}
@@ -1407,6 +1410,7 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
   html body #process .tenet-swipe.tenet-swipe{display:flex!important;width:100%!important;max-width:100%!important;box-sizing:border-box;justify-content:space-between;margin-top:10px;font-size:9.5px;opacity:.7;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-variation-settings:"wdth" 118}
 }
 #about .aba-stats .m-br{display:none}
+#about h2.t2.t2-sub .m-br{display:none}
 #about .aba-note .m-ast{display:none;font-style:normal}
 @media (max-width:700px){#about .aba-note .m-ast{display:inline}}
 /* PHONE Our Process (Rikki 2026-12-28): no photos by the headline; headline bigger with even letter spacing; subline sits right under it */
@@ -1420,6 +1424,14 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
 }
 /* PHONE Connect (Rikki 2026-12-28): empty dropdowns read as a quiet "Select" until a choice is made */
 @media (max-width:700px){#contact .field select:has(option[value=""]:checked){color:rgba(201,208,214,.6)!important}}
+/* PHONE hero (client feedback 2026-12-29): a visible Live rates button on the first screen; opens the same full page as the menu button */
+.hero-rates{display:none}
+@media (max-width:700px){
+  .hero .hero-rates{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;padding:12px 22px;border:1px solid rgba(255,255,255,.55);border-radius:999px;
+    background:rgba(8,28,49,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-family:var(--sans);font-size:11.5px;font-weight:500;font-stretch:118%;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+  .hero .hero-rates::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+  .hero .hero-core .wrap{text-align:center}
+}
 /* PHONE Live rates (Rikki 2026-12-28): tapping Live rates opens a full page, not a small card */
 @media (max-width:700px){
   html body>#tkr{top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;
@@ -1449,11 +1461,36 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
 }
 .tkr-close{display:none;position:absolute;top:calc(env(safe-area-inset-top,0px) + 92px);right:14px;width:44px;height:44px;place-items:center;background:none;border:0;padding:0;color:#fff;cursor:pointer}
 .tkr-close svg{width:20px;height:20px}
-/* PHONE About (Rikki 2026-12-28): TOP 10 · 2013 · $15B+ on one line like desktop, bigger and bold; FACG line underneath */
+/* PHONE About (client feedback 2026-12-29): reads too small; bigger title, body, asset-class chips and footnote */
 @media (max-width:700px){
-  html body #about .aba-stats{grid-template-columns:auto auto auto!important;justify-content:space-between!important;gap:10px 8px!important}
-  html body #about .aba-stats b{font-size:clamp(26px,9vw,37px)!important;font-weight:700!important;white-space:nowrap}
-  html body #about .aba-stats span{font-size:clamp(7px,2.2vw,8.5px)!important;letter-spacing:.1em!important;line-height:1.5!important;margin-inline:auto}
+  /* two lines: "An innovative partner," then "not a broker."; the size is fitted to the screen width by the script at #abaH2; partner is italic and larger */
+  html body:not(#_):not(#__) #about h2.t2.t2-sub{font-size:var(--aba-h2,6.1vw)!important;line-height:1.14!important;white-space:nowrap!important;display:block!important;width:auto!important;max-width:none!important;transition:none!important;margin-inline:-10px!important}
+  html body:not(#_):not(#__) #about h2.t2.t2-sub i{font-size:1.2em!important;font-style:italic!important;line-height:.9}
+  #about h2.t2.t2-sub .m-br{display:inline!important}
+  html body:not(#_):not(#__) #about .body-l{font-size:clamp(17px,4.9vw,20.5px)!important;line-height:1.5!important;font-weight:400!important}
+  html body:not(#_):not(#__) #about .aba-chips li{font-size:clamp(12px,3.35vw,14.5px)!important}
+  html body:not(#_):not(#__) #about .aba-note{font-size:clamp(8.6px,2.75vw,12px)!important}
+}
+/* About stats (Rikki 2026-12-29): the financing figure reads $15 BILLION, same size and weight as its neighbours */
+#about .aba-stats .aba-big b{text-align:center;font-variant-numeric:tabular-nums lining-nums}
+/* count-up (Rikki 2026-12-29): slower; each number gives a small beat; the final $15 BILLION just lands, no pulse */
+.countup{transform-origin:50% 60%;will-change:transform}
+.countup.cu-tick{animation:cuTick .32s ease-out}
+@keyframes cuTick{0%{transform:scale(1.06);opacity:.72}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.countup.cu-tick{animation:none}}
+/* About paragraph on desktop: regular weight, not semi-bold, and a step bigger (Rikki 2026-12-29) */
+@media (min-width:701px){html body:not(#_):not(#__) #about .abd .body-l{font-weight:400!important;font-size:clamp(18px,1.6vw,24px)!important;line-height:1.6!important;max-width:46em!important}}
+@media (min-width:701px){
+  html body #about .aba-stats{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:end!important;column-gap:clamp(20px,3vw,48px)!important}
+  html body #about .aba-stats .aba-big b{white-space:nowrap}
+}
+/* PHONE About (Rikki 2026-12-29): $15 BILLION on its own row on top; TOP 10 and 2013 side by side under it, bold; FACG line underneath */
+@media (max-width:700px){
+  html body #about .aba-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;justify-content:normal!important;gap:24px 8px!important}
+  html body #about .aba-stats b{font-size:clamp(28px,10.2vw,43px)!important;font-weight:400!important;white-space:nowrap}
+  html body #about .aba-stats .aba-big{grid-column:1/-1;order:-1}
+  html body #about .aba-stats .aba-big span{font-size:clamp(9px,2.6vw,10.5px)!important;letter-spacing:.16em!important;margin-top:4px}
+  html body #about .aba-stats span{font-size:clamp(8px,2.6vw,10.5px)!important;letter-spacing:.1em!important;line-height:1.5!important;margin-inline:auto}
   #about .aba-stats .m-br{display:inline!important}
   html body #about .aba-note{display:block!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:normal!important;
     margin:22px 0 0!important;text-align:center;font-family:var(--sans)!important;font-size:14px!important;font-weight:600!important;font-variation-settings:"wdth" 118!important;letter-spacing:.02em!important;color:var(--night)!important}
@@ -1559,6 +1596,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
         <img src="img/logo-blue-light.png?v=2" alt="Harborview Capital Partners" width="1013" height="256" fetchpriority="high">
       </h1>
       <div class="hero-between"><p class="hero-lede hero-services gs-fade">Debt · Equity · Advisory</p></div>
+      <button class="hero-rates" id="heroRates" type="button">Live rates</button>
     </div>
   </div>
   <div class="hero-foot">
@@ -1598,17 +1636,17 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
   <div class="abd abd-a">
     <div class="wrap aba-wrap">
       <p class="sig">About us</p>
-      <h2 class="t2 t2-sub">An innovative <i>partner</i>, not a broker.</h2>
+      <h2 class="t2 t2-sub" id="abaH2">An innovative <i>partner</i>,<br class="m-br"> not a broker.</h2>
       <p class="body-l">Harborview Capital Partners is a full-service commercial real estate finance, equity and advisory firm. Our mission is to be an innovative partner with our clients by providing unparalleled access to debt, equity and advisory services for all of the commercial real estate asset classes.</p>
       <ul class="aba-chips" aria-label="Asset classes"><li>Multifamily</li><li>Healthcare</li><li>Office</li><li>Retail</li><li>Industrial</li><li>Hospitality</li></ul>
       <div class="aba-stats">
-        <div class="aba-top"><b>TOP 10</b><span><i class="nb">*HUD lender*</i> <br class="m-br"><i class="nb">in the country</i></span></div>
-        <div><b>2013</b><span>Top 10 <br class="m-br"><i class="nb">*HUD lender* since</i></span></div>
-        <div><b class="countup" data-to="15" data-prefix="$" data-suffix="B+">$0B+</b><span>Closed</span></div>
+        <div class="aba-top"><b>TOP 10</b><span><i class="nb">HUD lender</i> <br class="m-br"><i class="nb">in the country*</i></span></div>
+        <div class="aba-big"><b class="countup" data-to="15" data-prefix="$" data-suffix=" BILLION" data-dur="6000">$0 BILLION</b><span><i class="nb">in financing closed</i></span></div>
+        <div><b>2013</b><span>Top 10 <br class="m-br"><i class="nb">HUD lender since*</i></span></div>
       </div>
-      <p class="aba-note"><span><i class="m-ast">*</i>Harborview and its affiliate FACG<i class="m-ast">*</i></span></p>
+      <p class="aba-note"><span>Harborview and its affiliate FACG*</span></p>
     </div>
-    <svg class="aba-note-wave" aria-hidden="true" height="90"><path id="abaNoteCurve" fill="none" d=""/><text><textPath href="#abaNoteCurve" startOffset="50%" text-anchor="middle">Harborview and its affiliate FACG</textPath></text></svg>
+    <svg class="aba-note-wave" aria-hidden="true" height="90"><path id="abaNoteCurve" fill="none" d=""/><text><textPath href="#abaNoteCurve" startOffset="50%" text-anchor="middle">Harborview and its affiliate FACG*</textPath></text></svg>
     <figure class="aba-fig"><img src="img/about-wave-1600.webp" srcset="img/about-wave-900.webp 900w, img/about-wave-1600.webp 1600w, img/about-wave-2560.webp 2560w" sizes="(max-width:700px) 230vw, 100vw" alt="Curving blue glass façade against the sky" loading="lazy" decoding="async"></figure>
   </div>
 </section>
@@ -1949,12 +1987,12 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
         <article class="pc gs-fade" data-photo="img/team/aaron-kutner.webp">
           <h4 class="pc-name">Aaron Kutner</h4>
           <p class="pc-role">Director of Operations</p>
-          <ul class="pc-links"><li><a href="https://www.linkedin.com/in/aaron-kutner-6178a374" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
+          <ul class="pc-links"><li><a href="mailto:akutner@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>akutner@harborviewcp.com</span></a></li><li><a href="tel:+15164530619"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.0619</span></a></li><li><a href="https://www.linkedin.com/in/aaron-kutner-6178a374" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
-        <article class="pc gs-fade" data-photo="img/team/shifra-leitman.webp">
+        <article class="pc gs-fade" data-photo="img/team/shifra-leitman.webp?v=2">
           <h4 class="pc-name">Shifra Leitman</h4>
           <p class="pc-role">Director of Human Resources</p>
-          <ul class="pc-links"><li><a href="https://www.linkedin.com/in/shifra-leitman-713299111" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
+          <ul class="pc-links"><li><a href="mailto:sleitman@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>sleitman@harborviewcp.com</span></a></li><li><a href="tel:+15164530603"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.0603</span></a></li><li><a href="https://www.linkedin.com/in/shifra-leitman-713299111" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
         <article class="pc gs-fade" data-photo="img/team/rayzee-brecher.webp">
           <h4 class="pc-name">Rayzee Brecher</h4>
@@ -1966,7 +2004,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
       <div class="dir-group">
         <h3 class="dir-gh">Origination Team</h3>
         <div class="pc-grid">
-        <article class="pc gs-fade">
+        <article class="pc gs-fade" data-photo="img/team/eli-osdoba.webp">
           <h4 class="pc-name">Eli Osdoba</h4>
           <ul class="pc-links"><li><a href="mailto:eosdoba@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>eosdoba@harborviewcp.com</span></a></li><li><a href="tel:+15164530610"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.0610</span></a></li><li><a href="https://www.linkedin.com/in/eli-n-osdoba-88168075" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
@@ -1984,18 +2022,22 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
         </article>
         <article class="pc gs-fade" data-photo="img/team/mordy-kadosh.webp">
           <h4 class="pc-name">Mordy Kadosh</h4>
-          <ul class="pc-links"><li><a href="https://www.linkedin.com/in/mordy-kadosh-4b20582a5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
+          <ul class="pc-links"><li><a href="mailto:mkadosh@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>mkadosh@harborviewcp.com</span></a></li><li><a href="tel:+17327725615"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>732.772.5615</span></a></li><li><a href="https://www.linkedin.com/in/mordy-kadosh-4b20582a5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
         <article class="pc gs-fade" data-photo="img/team/joseph-cavalier.webp">
           <h4 class="pc-name">Joseph Cavalier</h4>
-          <ul class="pc-links"><li><a href="https://www.linkedin.com/in/joey-cavalier-3272849" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
+          <ul class="pc-links"><li><a href="mailto:jcavalier@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>jcavalier@harborviewcp.com</span></a></li><li><a href="tel:+14042722685"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>404.272.2685</span></a></li><li><a href="https://www.linkedin.com/in/joey-cavalier-3272849" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
-        <article class="pc gs-fade">
+        <article class="pc gs-fade" data-photo="img/team/aden-frohlich.webp">
           <h4 class="pc-name">Aden Frohlich</h4>
-          <ul class="pc-links"><li><a href="mailto:afrohlich@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>afrohlich@harborviewcp.com</span></a></li></ul>
+          <ul class="pc-links"><li><a href="mailto:afrohlich@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>afrohlich@harborviewcp.com</span></a></li><li><a href="https://www.linkedin.com/in/adenfrohlich" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
-        <article class="pc gs-fade">
-          <h4 class="pc-name">JJ</h4>
+        <article class="pc gs-fade" data-photo="img/team/jj.webp">
+          <h4 class="pc-name">JJ Eisenberger</h4>
+          <ul class="pc-links"><li><a class="pc-long" href="mailto:jjeisenberger@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>jjeisenberger@harborviewcp.com</span></a></li><li><a href="tel:+18455967026"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>845.596.7026</span></a></li></ul>
+        </article>
+        <article class="pc gs-fade" data-photo="img/team/moshe-kutner.webp">
+          <h4 class="pc-name">Moshe Kutner</h4>
           <ul class="pc-links"></ul>
         </article>
         </div>
@@ -2010,34 +2052,38 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
           <ul class="pc-links"><li><a href="https://www.linkedin.com/in/gershonyarmush" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
         -->
+        <!-- Reynaldo Flores: hidden for now (Dec 2026). Remove this comment wrapper to bring the card back.
         <article class="pc gs-fade">
-          <h4 class="pc-name">Reynaldo Florez</h4>
+          <h4 class="pc-name">Reynaldo Flores</h4>
           <p class="pc-role">Chief Underwriter</p>
         </article>
+        -->
         <article class="pc gs-fade" data-photo="img/team/david-nussbaum.webp">
           <h4 class="pc-name">David Nussbaum</h4>
           <p class="pc-role">Director of Capital Markets</p>
-          <ul class="pc-links"><li><a href="mailto:dnussbaum@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>dnussbaum@harborviewcp.com</span></a></li><li><a href="tel:+15164539411"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.9411</span></a></li><li><a href="https://www.linkedin.com/in/david-nussbaum-a186716" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
+          <ul class="pc-links"><li><a href="mailto:rflores@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>rflores@harborviewcp.com</span></a></li><li><a href="tel:+15164539404"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.9404</span></a></li><li><a href="mailto:dnussbaum@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>dnussbaum@harborviewcp.com</span></a></li><li><a href="tel:+15164539411"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.9411</span></a></li><li><a href="https://www.linkedin.com/in/david-nussbaum-a186716" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
         <article class="pc gs-fade">
           <h4 class="pc-name">Rafael Urbach</h4>
           <p class="pc-role">Senior Analyst</p>
           <ul class="pc-links"><li><a href="mailto:rurbach@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>rurbach@harborviewcp.com</span></a></li><li><a href="tel:+15164530609"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.453.0609</span></a></li><li><a href="https://www.linkedin.com/in/rafaelurbach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
-        <article class="pc gs-fade">
+        <article class="pc gs-fade" data-photo="img/team/ben-silver.webp">
           <h4 class="pc-name">Ben Silver</h4>
           <p class="pc-role">Director of Equity Markets</p>
-          <ul class="pc-links"><li><a href="https://www.linkedin.com/in/silverben" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
+          <ul class="pc-links"><li><a href="mailto:bsilver@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>bsilver@harborviewcp.com</span></a></li><li><a href="tel:+19173635840"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>917.363.5840</span></a></li><li><a href="https://www.linkedin.com/in/silverben" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
+        <!-- Nina Muller: hidden for now (Dec 2026). Remove this comment wrapper to bring the card back.
         <article class="pc gs-fade">
           <h4 class="pc-name">Nina Muller</h4>
           <p class="pc-role">Director of Servicing</p>
           <ul class="pc-links"><li><a href="https://www.linkedin.com/in/nina-lazerow-muller-8a9a0184" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
+        -->
         <article class="pc gs-fade" data-photo="img/team/ben-dickman.webp">
           <h4 class="pc-name">Ben Dickman</h4>
           <p class="pc-role">Data Analyst</p>
-          <ul class="pc-links"><li><a href="https://www.linkedin.com/in/ben-dickman-784878207" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
+          <ul class="pc-links"><li><a href="mailto:bdickman@harborviewcp.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="m1.9 4.2 6.1 4.3 6.1-4.3"/></svg><span>bdickman@harborviewcp.com</span></a></li><li><a href="tel:+15163035617"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.2 2.3 6.8 5 5.5 6.4a8 8 0 0 0 4.1 4.1L11 9.2l2.7 1.6-.5 2.3a1 1 0 0 1-1.1.8C6.8 13.3 2.7 9.2 2.2 3.9a1 1 0 0 1 .8-1.1l2.2-.5Z"/></svg><span>516.303.5617</span></a></li><li><a href="https://www.linkedin.com/in/ben-dickman-784878207" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v6.59h-4v-5.84c0-1.39-.03-3.18-2.02-3.18-2.02 0-2.33 1.52-2.33 3.08v5.94h-4v-11Z"/></svg><span>LinkedIn</span></a></li></ul>
         </article>
         <article class="pc gs-fade" data-photo="img/team/yossi-mermelstein.webp">
           <h4 class="pc-name">Yossi Mermelstein</h4>
@@ -2488,6 +2534,23 @@ var want="Please send the "+a.getAttribute("data-sheet")+" tear sheet.";if(ta.va
 setTimeout(function(){ta.focus()},700);});});})();
 </script>
 <script>
+/* PHONE About headline (Rikki 2026-12-29): "An innovative partner," fills one line; size fitted to the screen and refitted when fonts load or the phone rotates */
+(function(){
+  var h=document.getElementById('abaH2'); if(!h) return;
+  var mq=window.matchMedia('(max-width:700px)');
+  function fit(){
+    if(!mq.matches){ h.style.removeProperty('--aba-h2'); return; }
+    var cs=getComputedStyle(h.parentElement), c=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+20; if(c<=20) return; /* +20: the headline runs 10px into each side margin */
+    var r=document.createRange(); r.selectNodeContents(h);
+    h.style.setProperty('--aba-h2','40px');
+    var w=r.getBoundingClientRect().width; if(!w) return;
+    h.style.setProperty('--aba-h2',Math.min(54,Math.floor(40*c/w*0.985*10)/10)+'px');
+  }
+  fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+<script>
 /* phone: live rates move off the opening screen into a slide-out panel */
 (function(){
   var btn=document.getElementById('mRates'), hdr=document.getElementById('hdr'), burger=document.getElementById('burger'), tkr=document.getElementById('tkr');
@@ -2500,6 +2563,7 @@ setTimeout(function(){ta.focus()},700);});});})();
     if(o&&hdr.classList.contains('open')) burger.click(); setRates(o); });
   burger.addEventListener('click',function(){ setRates(false); });
   scrim.addEventListener('click',function(){ setRates(false); });
+  var hr=document.getElementById('heroRates'); if(hr) hr.addEventListener('click',function(e){ e.stopPropagation(); setRates(true); });
   /* phone full-page rates: its own close button (Rikki 2026-12-28) */
   var x=document.createElement('button'); x.type='button'; x.className='tkr-close'; x.setAttribute('aria-label','Close live rates');
   x.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg>';
@@ -2638,17 +2702,23 @@ setTimeout(function(){ta.focus()},700);});});})();
   sh.addEventListener('touchend',function(e){ if(y0!==null&&e.changedTouches[0].clientY-y0>70) close(); y0=null; });
 })();
 </script>
-<script>/* $15B+ climbs from $0 while you scroll to it, then lands and holds at $15B+; replays each time the section comes back into view */
+<script>/* $15,000,000,000 climbs from $0 when you scroll to it, races through the billions, then slows and lands; replays each time the section comes back into view (Rikki 2026-12-29: full figure, slower and more dramatic) */
 (function(){var els=document.querySelectorAll('.countup');if(!els.length)return;
-function run(el){var to=+el.dataset.to,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',t0=null,d=2600;
+function fmt(el,v){var s=el.dataset.commas?Math.round(v).toLocaleString('en-US'):String(Math.round(v));return (el.dataset.prefix||'')+s+(el.dataset.suffix||'')}
+function hold(el){ /* reserve the final width so TOP 10 and 2013 stay put while the digits grow */
+ el.style.display='inline-block';el.style.minWidth='0';var t=el.textContent;el.textContent=fmt(el,+el.dataset.to);el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px';el.textContent=t}
+function run(el){var to=+el.dataset.to,t0=null,d=+el.dataset.dur||2600;
  cancelAnimationFrame(el._raf);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=pre+to+suf;return}
- function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,2.2);el.textContent=pre+Math.floor(to*e+(k>=1?0.5:0))+suf;if(k<1)el._raf=requestAnimationFrame(f)}
- el.textContent=pre+'0'+suf;el._raf=requestAnimationFrame(f)}
-if(!('IntersectionObserver' in window))return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(el,to);return}
+ function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,1.7),tx=fmt(el,k>=1?to:Math.floor(to*e));if(tx!==el.textContent){el.textContent=tx;if(el._on!==undefined){el.classList.remove('cu-tick','cu-land');void el.offsetWidth;if(k<1)el.classList.add('cu-tick')}}if(k<1)el._raf=requestAnimationFrame(f)}
+ el.textContent=fmt(el,0);el._raf=requestAnimationFrame(f)}
+els.forEach(hold);addEventListener('resize',function(){els.forEach(hold)});addEventListener('load',function(){els.forEach(hold)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){els.forEach(hold)});
+if(!('IntersectionObserver' in window)){els.forEach(function(el){el.textContent=fmt(el,+el.dataset.to)});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;
-  if(e.isIntersecting&&!el._on){el._on=true;run(el)}else if(!e.isIntersecting&&!el._intro){el._on=false;cancelAnimationFrame(el._raf);el.textContent=(el.dataset.prefix||'')+'0'+(el.dataset.suffix||'')}})},{threshold:.3});
-els.forEach(function(el){el._on=true;el._intro=true;run(el);setTimeout(function(){el._intro=false},2700);io.observe(el);
+  if(e.isIntersecting&&e.intersectionRatio>=.9&&!el._on){el._on=true;run(el)}else if(!e.isIntersecting&&el._on){el._on=false;cancelAnimationFrame(el._raf);el.classList.remove('cu-tick','cu-land');el.textContent=fmt(el,0)}})},{threshold:[0,.9]});
+/* the count waits at $0 and starts each time the figure scrolls fully into view (Rikki 2026-12-29) */
+els.forEach(function(el){el._on=false;el.textContent=fmt(el,0);io.observe(el);
  /* hovering the stat replays the count from $0 (Rikki 2026-11-23) */
  (el.parentNode||el).addEventListener('mouseenter',function(){run(el)})})})();
 </script>
