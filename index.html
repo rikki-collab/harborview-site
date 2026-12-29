@@ -1460,9 +1460,23 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
   html body>#tkr .tkr-note #tkrDate{color:#fff!important;font-size:12px!important;letter-spacing:.14em;margin-bottom:4px}
   html body>#tkr .tkr-src{font-size:12px!important;color:#C9D0D6!important}
   html body>#tkr .tkr-close{display:grid!important}
+  /* the whole Live rates page fits the screen, no scrolling: the seven rows share whatever height the phone has (Rikki 2026-12-29) */
+  html body>#tkr{display:flex!important;flex-direction:column!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(12px,3dvh,34px))!important}
+  html body>#tkr::before{flex:none;margin-bottom:clamp(8px,2.6dvh,24px)!important}
+  html body>#tkr .tkr-row{flex:1 1 auto!important;min-height:0!important;max-height:476px;display:flex!important;flex-direction:column!important}
+  html body>#tkr .tk{flex:1 1 0!important;min-height:0!important;padding:0!important}
+  html body>#tkr .tk b{font-size:clamp(20px,3.7dvh,30px)!important}
+  html body>#tkr .tkr-note{flex:none;padding-top:clamp(8px,2.4dvh,22px)!important}
   /* once the header has shrunk on scroll, the page starts right under it */
   html body header.on~#tkr{top:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 112px)!important}
   html body header.on~#tkr .tkr-close{top:calc(env(safe-area-inset-top,0px) + 62px)!important}
+}
+/* the day's change sits beside the rate, not under it, so each row stays one clean line */
+@media (max-width:700px){
+  html body>#tkr .tk{grid-template-columns:1fr auto auto!important;column-gap:10px!important}
+  html body>#tkr .tk span{grid-row:1!important}
+  html body>#tkr .tk i.tkd{grid-column:2!important;grid-row:1!important;align-self:center}
+  html body>#tkr .tk b{grid-column:3!important;grid-row:1!important}
 }
 .tkr-close{display:none;position:absolute;top:calc(env(safe-area-inset-top,0px) + 92px);right:14px;width:44px;height:44px;place-items:center;background:none;border:0;padding:0;color:#fff;cursor:pointer}
 .tkr-close svg{width:20px;height:20px}
