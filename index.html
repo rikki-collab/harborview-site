@@ -1431,8 +1431,8 @@ html body:not(#_):not(#__) #transactions .ledger-head .t2.t2-sub,html body:not(#
   html body:not(#_):not(#__) #process .czone .inner .t2.t2-sub *{letter-spacing:.01em!important;word-spacing:0!important}
   html body:not(#_):not(#__) #process .czone .inner .body-l{margin-top:5vw!important;font-size:3.9vw!important;line-height:1.5!important}
 }
-/* PHONE Connect (Rikki 2026-12-28): empty dropdowns read as a quiet "Select" until a choice is made */
-@media (max-width:700px){#contact .field select:has(option[value=""]:checked){color:rgba(201,208,214,.6)!important}}
+/* Connect (client feedback 2026-12-29): empty dropdowns read as a quiet "Choose one" until a choice is made, desktop + phone */
+#contact .field select:has(option[value=""]:checked){color:rgba(201,208,214,.6)!important}
 /* PHONE hero (client feedback 2026-12-29): a visible Live rates button on the first screen; opens the same full page as the menu button */
 .hero-rates{display:none}
 @media (max-width:700px){
@@ -1504,6 +1504,42 @@ html body:not(#_):not(#__) #transactions .ledger-head .t2.t2-sub,html body:not(#
 .countup.cu-tick{animation:cuTick .32s ease-out}
 @keyframes cuTick{0%{transform:scale(1.06);opacity:.72}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.countup.cu-tick{animation:none}}
+/* Closed deals tombstones (client feedback 2026-12-29)
+   7. the asset-class tag showed mirrored when a card flipped: its blur put it on its own layer, which ignores the card's hidden back face (Safari). No blur now, the tag has its own hidden back face, and it fades out as the card turns.
+   8. the back gives less: loan type, amount, place, the deal name and one line about the property. The loan-term lines stay in the page code but are not shown. Same on the phone detail sheet. */
+#dealCards .fc-tag,#dealCards .fc-hint{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .18s}
+#dealCards .fc-tag{background:rgba(8,28,49,.8)}
+#dealCards .fcard:hover .fc-tag,#dealCards .fcard.flip .fc-tag,#dealCards .fcard:focus-visible .fc-tag,#dealCards .fcard:hover .fc-hint,#dealCards .fcard.flip .fc-hint,#dealCards .fcard:focus-visible .fc-hint{opacity:0}
+#dealCards .fc-back li:nth-child(n+2),.dsheet ul li:nth-child(n+2){display:none!important}
+#dealCards .fc-back ul{margin-top:0}
+#dealCards .fc-back li{text-align:center!important;padding-left:0!important;color:var(--drift)}
+#dealCards .fc-back li::before{content:none!important;display:none!important}
+#dealCards .fc-back h3{margin-bottom:3cqi!important}
+.dsheet ul{border-top:0!important}
+.dsheet ul li{padding:0 0 6px!important;border-bottom:0!important}
+.dsheet ul li::before{content:none!important;display:none!important}
+/* Footer (client feedback 2026-12-29)
+   10. the Harborview logo is as big as the footer allows.
+   11. on the phone the logo sits on top, centred; phone, LinkedIn and WhatsApp are stacked under it, one per line, then the small print, all much bigger. */
+@media (min-width:701px){
+  html body footer .wrap{grid-template-columns:auto 1fr!important;column-gap:clamp(36px,5vw,84px)!important;align-items:center!important;padding-top:34px!important;padding-bottom:30px!important}
+  html body footer .foot-mark img{width:clamp(240px,25vw,380px)!important}
+  html body footer .social a,html body footer .social a span{font-size:12.5px!important}
+  html body footer .social a svg{width:15px!important;height:15px!important}
+  html body footer .fbase,html body footer .fbase span,html body footer .fbase a{font-size:11.5px!important}
+}
+@media (max-width:700px){
+  html body footer .wrap{display:block!important;padding:34px 20px calc(env(safe-area-inset-bottom,0px) + 24px)!important;text-align:center!important}
+  html body footer .foot-mark{display:block!important;margin:0 0 26px!important}
+  html body footer .foot-mark img{width:min(74vw,310px)!important;margin:0 auto!important}
+  html body:not(#_):not(#__) footer .fcols,html body:not(#_):not(#__) footer .about-f{display:block!important;width:100%!important}
+  html body:not(#_):not(#__) footer .social{display:flex!important;width:100%!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:16px!important;margin:0!important}
+  html body:not(#_):not(#__) footer .social a,html body:not(#_):not(#__) footer .social a span{font-size:clamp(14px,3.9vw,16px)!important;letter-spacing:.12em!important}
+  html body footer .social a svg{width:18px!important;height:18px!important}
+  html body footer .fbase{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin-top:24px!important;padding-top:20px!important;text-align:center!important}
+  html body footer .fbase .fb-arr{display:block!important;white-space:nowrap}
+  html body footer .fbase,html body footer .fbase span,html body footer .fbase a{font-size:clamp(12px,3.4vw,13.5px)!important;line-height:1.5!important}
+}
 /* About blue (Rikki 2026-12-29): on the light water the brand blue #337ACC reads pale, so the stats and the word PARTNER use a slightly deeper blue to look like the blue on the navy pages */
 html body:not(#_):not(#__) #about .aba-stats b,html body:not(#_):not(#__) #about h2.t2.t2-sub i{color:#2567BC!important}
 /* About paragraph on desktop: regular weight, not semi-bold, and a step bigger (Rikki 2026-12-29) */
@@ -2195,7 +2231,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
       </div>
     </div>
     <div class="fbase">
-      <span>© <span id="yr">2026</span> Harborview Capital Partners LLC. All rights reserved.</span>
+      <span>© <span id="yr">2026</span> Harborview Capital Partners LLC. <span class="fb-arr">All rights reserved.</span></span>
       <a class="flegal" href="sms-terms.html">SMS Terms &amp; Privacy Policy</a>
       <span>Debt · Equity · Advisory</span>
     </div>
@@ -2359,12 +2395,12 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
   form.addEventListener("input", function(e){
     if(e.target.getAttribute("aria-invalid") === "true") setErr(e.target.id, "");
   });
-  /* phone: Asset class and What you need start empty so the visitor picks (Rikki 2026-12-28) */
-  if(window.matchMedia("(max-width:700px)").matches){
+  /* desktop + phone: Asset class and What you need start on "Choose one" instead of Multifamily / Debt, so the visitor picks (client feedback 2026-12-29) */
+  {
     ["ac","ln"].forEach(function(id){
       var s = document.getElementById(id); if(!s) return;
       var o = document.createElement("option");
-      o.value = ""; o.textContent = "Select"; o.disabled = true; o.hidden = true; o.selected = true; o.defaultSelected = true;
+      o.value = ""; o.textContent = "Choose one"; o.disabled = true; o.hidden = true; o.selected = true; o.defaultSelected = true;
       s.insertBefore(o, s.firstChild);
     });
   }
