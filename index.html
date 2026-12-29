@@ -1487,7 +1487,7 @@ html body:not(#_):not(#__) #transactions .ledger-head .t2.t2-sub,html body:not(#
 /* PHONE About (client feedback 2026-12-29): reads too small; bigger title, body, asset-class chips and footnote */
 @media (max-width:700px){
   /* two lines: "An innovative partner," then "not a broker."; the size is fitted to the screen width by the script at #abaH2; partner is italic and larger */
-  html body:not(#_):not(#__) #about h2.t2.t2-sub{font-size:var(--aba-h2,6.1vw)!important;line-height:1.14!important;white-space:nowrap!important;display:block!important;width:auto!important;max-width:none!important;transition:none!important;margin-inline:-10px!important}
+  html body:not(#_):not(#__) #about h2.t2.t2-sub{font-size:var(--aba-h2,6.1vw)!important;line-height:1.14!important;white-space:nowrap!important;display:block!important;width:auto!important;max-width:none!important;transition:none!important}
   html body:not(#_):not(#__) #about h2.t2.t2-sub i{font-size:1.2em!important;font-style:italic!important;line-height:.9}
   #about h2.t2.t2-sub .m-br{display:inline!important}
   html body:not(#_):not(#__) #about .body-l{font-size:clamp(17px,4.9vw,20.5px)!important;line-height:1.5!important;font-weight:400!important}
@@ -2568,11 +2568,11 @@ setTimeout(function(){ta.focus()},700);});});})();
   var mq=window.matchMedia('(max-width:700px)');
   function fit(){
     if(!mq.matches){ h.style.removeProperty('--aba-h2'); return; }
-    var cs=getComputedStyle(h.parentElement), c=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+20; if(c<=20) return; /* +20: the headline runs 10px into each side margin */
+    var cs=getComputedStyle(h.parentElement), c=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight); if(!c) return;
     var r=document.createRange(); r.selectNodeContents(h);
     h.style.setProperty('--aba-h2','40px');
     var w=r.getBoundingClientRect().width; if(!w) return;
-    h.style.setProperty('--aba-h2',Math.min(54,Math.floor(40*c/w*0.985*10)/10)+'px');
+    h.style.setProperty('--aba-h2',Math.min(54,Math.floor(40*c/w*0.95*10)/10)+'px');
   }
   fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
