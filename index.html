@@ -1481,6 +1481,8 @@ html body #transactions .ledger-head .t2.t2-sub{font-size:clamp(40px,6.2vw,92px)
 .countup.cu-tick{animation:cuTick .32s ease-out}
 @keyframes cuTick{0%{transform:scale(1.06);opacity:.72}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.countup.cu-tick{animation:none}}
+/* About blue (Rikki 2026-12-29): on the light water the brand blue #337ACC reads pale, so the stats and the word PARTNER use a slightly deeper blue to look like the blue on the navy pages */
+html body:not(#_):not(#__) #about .aba-stats b,html body:not(#_):not(#__) #about h2.t2.t2-sub i{color:#2567BC!important}
 /* About paragraph on desktop: regular weight, not semi-bold, and a step bigger (Rikki 2026-12-29) */
 @media (min-width:701px){html body:not(#_):not(#__) #about .abd .body-l{font-weight:400!important;font-size:clamp(18px,1.6vw,24px)!important;line-height:1.6!important;max-width:46em!important}}
 @media (min-width:701px){
