@@ -1658,6 +1658,12 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
   html body:not(#_):not(#__) #what .wwd-big .wwd-blue{display:block!important;white-space:normal!important;font-size:15.5vw!important;line-height:1.04!important;text-align:left!important}
   html body:not(#_):not(#__) #what .wwd-big .wv-w{display:block!important}
   html body:not(#_):not(#__) #what .wwd-big .hv-wave{display:none!important}
+  /* PHONE Our Process (Rikki 2026-12-30): headline and "We work for you" sit higher; that line and the box paragraphs read bigger */
+  html body:not(#_):not(#__):not(#___) #process .czone .inner{padding-top:7vw!important}
+  html body:not(#_):not(#__):not(#___) #process .czone .inner .body-l{font-size:clamp(16px,4.6vw,18.5px)!important;line-height:1.45!important;margin-top:3.6vw!important}
+  html body:not(#_):not(#__) #process .tenets .tenet p{font-size:16.5px!important;line-height:1.5!important}
+  /* the boat mark closes each word like a full stop, sized and placed where Instrument Serif sets its own period: ink starts .05em after the letter, about .116em wide (Rikki 2026-12-30) */
+  html body:not(#_):not(#__) #what .wwd-big .wv-w::after{content:"";display:inline-block;width:.15em;height:.16em;margin-left:-.02em;vertical-align:-.016em;background-color:currentColor;-webkit-mask:url("img/hv-icon.svg") center bottom/contain no-repeat;mask:url("img/hv-icon.svg") center bottom/contain no-repeat}
 }
 /* Live rates: a clicked rate stays open (hover still previews the others) */
 .tk.is-pinned{background:rgba(158,219,255,.16)}
