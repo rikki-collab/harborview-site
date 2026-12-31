@@ -1648,7 +1648,7 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
 /* PHONE: Debt / Equity / Advisory boxes get taller with bigger words, Capital Sources drops lower, asset classes read bigger */
 @media (max-width:700px){
   html body:not(#_):not(#__) #what .svc-grid .svc .t3{font-size:15px!important}
-  html body:not(#_):not(#__) #what .svc-grid .svc p{font-size:16.5px!important;line-height:1.55!important}
+  html body:not(#_):not(#__) #what .svc-grid .svc p{font-size:18px!important;line-height:1.5!important}
   html body:not(#_):not(#__) #what .svc-grid .svc{padding-top:40px!important;padding-bottom:44px!important}
   html body:not(#_):not(#__) #what #sources{margin-top:56px!important}
   html body:not(#_):not(#__) #sources .cap,html body:not(#_):not(#__) #sources .cap span{font-size:13px!important;letter-spacing:.02em!important;white-space:nowrap!important}
@@ -1665,12 +1665,20 @@ html body:not(#_) #process .tenets .tenet{background:rgba(255,255,255,.78)!impor
   html body:not(#_):not(#__) #what .wwd-big .wwd-blue{display:block!important;white-space:normal!important;font-size:15.5vw!important;line-height:1.04!important;text-align:left!important}
   html body:not(#_):not(#__) #what .wwd-big .wv-w{display:block!important}
   html body:not(#_):not(#__) #what .wwd-big .hv-wave{display:none!important}
-  /* PHONE Our Process (Rikki 2026-12-30): headline and "We work for you" sit higher; that line and the box paragraphs read bigger */
+  /* PHONE Our Process (Rikki 2026-12-30): headline sits higher; the box paragraphs read bigger */
   html body:not(#_):not(#__):not(#___) #process .czone .inner{padding-top:7vw!important}
-  html body:not(#_):not(#__):not(#___) #process .czone .inner .body-l{font-size:clamp(16px,4.6vw,18.5px)!important;line-height:1.45!important;margin-top:3.6vw!important}
+  /* phone: the tagline stands alone and as big as two lines allow; no 'We work for you' lines (Rikki 2026-12-30) */
+  html body:not(#_):not(#__):not(#___) #process .czone .inner .body-l{display:none!important}
+  html body:not(#_):not(#__):not(#___) #process .czone .inner .t2.t2-sub{font-size:min(11.2vw,calc((100vw - 44px) / 7.95))!important;line-height:1.16!important}
+  html body:not(#_):not(#__):not(#___) #process .czone .inner{padding-bottom:7vw!important}
   html body:not(#_):not(#__) #process .tenets .tenet p{font-size:16.5px!important;line-height:1.5!important}
-  /* the boat mark closes each word like a full stop, sized and placed where Instrument Serif sets its own period: ink starts .05em after the letter, about .116em wide (Rikki 2026-12-30) */
-  html body:not(#_):not(#__) #what .wwd-big .wv-w::after{content:"";display:inline-block;width:.15em;height:.16em;margin-left:-.02em;vertical-align:-.016em;background-color:currentColor;-webkit-mask:url("img/hv-icon.svg") center bottom/contain no-repeat;mask:url("img/hv-icon.svg") center bottom/contain no-repeat}
+  /* phone: less empty space above DEBT, and the photo band above it is a slim strip (Rikki 2026-12-30) */
+  html body:not(#_):not(#__) #what{padding-top:46px!important}
+  html body:not(#_):not(#__) #about .aba-fig{height:clamp(130px,38vw,170px)!important;margin-top:26px!important}
+  /* show the upper part of the photo (the curve under the wave), not the bottom slice: the image keeps its old height and the strip crops it from the top */
+  html body:not(#_):not(#__) #about .aba-fig img{height:clamp(210px,58vw,280px)!important}
+  /* no hairline of the light About background between the photo and the dark section under it */
+  html body:not(#_):not(#__) #what{margin-top:-2px!important;position:relative;z-index:1}
 }
 /* Live rates: a clicked rate stays open (hover still previews the others) */
 .tk.is-pinned{background:rgba(158,219,255,.16)}
